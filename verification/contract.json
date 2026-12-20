@@ -1,0 +1,8 @@
+{
+  "scope": "文件同步冲突裁决策略：支持严格失败、保留本地、保留远端、最新修改时间胜出（平局不静默丢弃）及双保留重命名。",
+  "domain": "五种冲突策略、本地与远端修改时间（含平局）及内容哈希差异组合。",
+  "mutant": [
+    "local_mtime == remote_mtime",
+    "local_mtime != remote_mtime"
+  ]
+}
