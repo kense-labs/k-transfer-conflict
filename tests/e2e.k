@@ -19,5 +19,17 @@ fn main() {
     // 03: identical hashes resolve cleanly even under fail strategy
     let r3 = transfer_conflict::resolve_conflict(0, 77, 77, 100, 100);
     assert(r3.ok && r3.winner == 1);
+    // diagnostic coverage
+    assert(transfer_conflict::conflict_diagnostic(0) == "ok");
+    assert(transfer_conflict::conflict_diagnostic(1) == "invalid_conflict_strategy_or_mtime");
+    assert(transfer_conflict::conflict_diagnostic(2) == "manual_resolution_required");
+    assert(transfer_conflict::conflict_diagnostic(3) == "mtime_tie_cannot_pick_winner");
+    assert(transfer_conflict::conflict_diagnostic(99) == "unknown_conflict_error");
+    assert(transfer_conflict::conflict_diagnostic(-1) == "unknown_conflict_error");
+    // edge coverage
+    let r_loc = transfer_conflict::resolve_conflict(1, 1, 2, 100, 200);
+    assert(r_loc.ok && r_loc.winner == 1 && !r_loc.renamed_copy);
+    let r_rem = transfer_conflict::resolve_conflict(2, 1, 2, 100, 200);
+    assert(r_rem.ok && r_rem.winner == 2 && !r_rem.renamed_copy);
     print("E2E OK");
 }
