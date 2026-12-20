@@ -1,6 +1,6 @@
 namespace transfer_conflict;
 import std;
-import .internal.core;
+import .internal.transfer_conflict_core;
 
 // Winner: 0=NONE, 1=LOCAL, 2=REMOTE, 3=BOTH
 struct ConflictResolution {
@@ -25,7 +25,7 @@ fn resolve_conflict(
     local_mtime:  i64,
     remote_mtime: i64,
 ) -> ConflictResolution {
-    if !core::valid_strategy(strategy) || local_mtime < 0 || remote_mtime < 0 {
+    if !transfer_conflict_core::valid_strategy(strategy) || local_mtime < 0 || remote_mtime < 0 {
         return ConflictResolution { ok: false, rc: 1, .. };
     }
     if local_hash == remote_hash {
