@@ -1,6 +1,6 @@
 # k-transfer-conflict
 
-K0519 · 文件冲突处理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0519 · 文件冲突处理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 文件同步冲突裁决策略：支持严格失败、保留本地、保留远端、最新修改时间胜出（平局不静默丢弃）及双保留重命名。
 
@@ -11,7 +11,7 @@ K0519 · 文件冲突处理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_conflict;`：
 
 ```sh
-k add kense-labs/k-transfer-conflict --version "^0.1.0"
+k add kense-labs/k-transfer-conflict --version "^0.1.1"
 k lock
 k audit
 ```
