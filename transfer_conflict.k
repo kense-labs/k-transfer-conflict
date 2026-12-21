@@ -10,7 +10,7 @@ struct ConflictResolution {
     renamed_copy: bool = false,
 }
 
-fn conflict_diagnostic(rc: i64) -> const u8[:] {
+inline fn conflict_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_conflict_strategy_or_mtime"; }
     if rc == 2 { return "manual_resolution_required"; }
@@ -18,7 +18,7 @@ fn conflict_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_conflict_error";
 }
 
-fn resolve_conflict(
+inline fn resolve_conflict(
     strategy:     i64,
     local_hash:   u64,
     remote_hash:  u64,
